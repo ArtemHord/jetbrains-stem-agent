@@ -1,0 +1,4 @@
+openai
+coverage
+pytest
+python-dotenv
