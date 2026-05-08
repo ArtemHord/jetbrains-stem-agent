@@ -30,7 +30,5 @@ python main.py 2>&1 | tee experiments/results/run_output.txt
 - `experiments/results/stem_full.json` — full stem-process trajectory (history, best_prompt, stop_reason)
 - `experiments/results/stem_results.json` — final stem-agent scores
 - `experiments/logs/*.json` — per-phase logs of differentiation
-- `WRITEUP.md` — Task 1 write-up
-- `ESSAY.md` — Task 2 essay
 
 Built with [Claude Code](https://claude.com/claude-code). See `CLAUDE.md` for the project context.
