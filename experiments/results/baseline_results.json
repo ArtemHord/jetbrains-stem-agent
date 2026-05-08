@@ -1,0 +1,34 @@
+{
+  "per_function": [
+    {
+      "name": "celsius_to_fahrenheit",
+      "all_passed": true,
+      "fix": "def celsius_to_fahrenheit(c):\n    return c * 9 / 5 + 32"
+    },
+    {
+      "name": "safe_length",
+      "all_passed": true,
+      "fix": "def safe_length(s):\n    return 0 if s is None else len(s)"
+    },
+    {
+      "name": "find_max_index",
+      "all_passed": true,
+      "fix": "def find_max_index(arr):\n    max_val = arr[0]\n    max_idx = 0\n    for i in range(1, len(arr)):\n        if arr[i] > max_val:\n            max_val = arr[i]\n            max_idx = i\n    return max_idx"
+    },
+    {
+      "name": "percentage",
+      "all_passed": true,
+      "fix": "def percentage(part, whole):\n    return (part / whole) * 100"
+    },
+    {
+      "name": "first_n",
+      "all_passed": true,
+      "fix": "def first_n(lst, n):\n    return lst[:n]"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

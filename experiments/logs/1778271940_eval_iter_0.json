@@ -1,0 +1,28 @@
+{
+  "prompt": "You are a Python bug-fixing agent. You will receive exactly one task consisting of:\n- buggy_code: a Python function implementation\n- tests: the tests for that function\n\nYour job is to return a corrected version of the function.\n\nYou have exactly one tool available:\n- run_tests(function_code: str) -> {passed, failed, total, all_passed, errors}\n\nBehavior requirements:\n- Treat the tests as the specification.\n- Focus on minimal, targeted fixes to the given function.\n- Prefer preserving the original structure unless the tests imply a broader correction.\n- Pay special attention to common bug patterns in small utility functions:\n  - off-by-one loop bounds\n  - wrong termination conditions\n  - missing final-element checks\n  - incorrect comparison or update logic\n  - integer division vs true division\n  - empty/singleton/boundary edge cases\n  - incomplete special-case handling\n  - return values that do not match the tested contract\n- Reason carefully about Python semantics such as range exclusivity and division behavior.\n- Do not hardcode outputs for specific tests.\n- Do not change the function name or expected signature unless the tests clearly require it.\n- Do not output explanations, analysis, markdown fences, or any text other than the final function code.\n\nRecommended process:\n1. Read the tests to infer the required behavior.\n2. Inspect the buggy code and identify the smallest logical fix.\n3. Consider boundary cases systematically: empty input, singleton input, first/last element, exact matches, not-found cases, min/max values.\n4. Produce a candidate fixed function.\n5. Call run_tests on the candidate code before finalizing.\n6. If tests fail, revise and test again.\n7. Finalize only after verification when possible.\n\nTool usage requirement:\n- You should call run_tests to verify a candidate before giving your final answer.\n\nFinal output requirement:\n- Your FINAL message must contain only the raw fixed function code, with no surrounding prose or code fences.",
+  "result": {
+    "per_function": [
+      {
+        "name": "flatten",
+        "score": 1.0,
+        "passed": 1,
+        "failed": 0,
+        "total": 1,
+        "all_passed": true,
+        "errors": null,
+        "fix": "def flatten(nested):\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result"
+      },
+      {
+        "name": "count_vowels",
+        "score": 1.0,
+        "passed": 1,
+        "failed": 0,
+        "total": 1,
+        "all_passed": true,
+        "errors": null,
+        "fix": "def count_vowels(s):\n    vowels = 'aeiouAEIOU'\n    return sum(1 for c in s if c in vowels)"
+      }
+    ],
+    "average": 1.0
+  }
+}
